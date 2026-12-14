@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125" fill="none">
+  <defs>
+    <!-- Studio Sky Blue Backdrop -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="1125" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="48%" stop-color="#dbeafe" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+
+    <radialGradient id="orbTop" cx="0.2" cy="0.16" r="0.55">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="orbBottom" cx="0.84" cy="0.82" r="0.52">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Camera Screen Gradient -->
+    <linearGradient id="screenGrad" x1="120" y1="210" x2="660" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#13223a" />
+      <stop offset="100%" stop-color="#0c192c" />
+    </linearGradient>
+
+    <radialGradient id="screenGlow" cx="0.5" cy="0.45" r="0.58">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brand Accent -->
+    <linearGradient id="skyBtn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <!-- Strip Slot Gradients -->
+    <linearGradient id="slot1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="slot2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#93c5fd" />
+      <stop offset="100%" stop-color="#c4b5fd" />
+    </linearGradient>
+    <linearGradient id="slot3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#a7f3d0" />
+    </linearGradient>
+    <linearGradient id="slot4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fda4af" />
+      <stop offset="100%" stop-color="#fde68a" />
+    </linearGradient>
+
+    <!-- Subtle Blueprint Dot Pattern -->
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#0284c7" fill-opacity="0.12" />
+    </pattern>
+
+    <!-- Soft Drop Shadows -->
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#0c4a6e" flood-opacity="0.18" />
+    </filter>
+    <filter id="stripShadow" x="-20%" y="-15%" width="140%" height="135%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0f172a" flood-opacity="0.24" />
+    </filter>
+    <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="viewportClip">
+      <rect x="96" y="222" width="552" height="516" rx="22" />
+    </clipPath>
+  </defs>
+
+  <!-- 1. Background Layer -->
+  <rect width="900" height="1125" fill="url(#bgGrad)" />
+  <rect width="900" height="1125" fill="url(#dots)" />
+  <rect width="900" height="1125" fill="url(#orbTop)" />
+  <rect width="900" height="1125" fill="url(#orbBottom)" />
+
+  <!-- Subtle Geometric Deco Rings -->
+  <circle cx="760" cy="180" r="150" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" />
+  <circle cx="140" cy="960" r="190" stroke="#0ea5e9" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="10 10" />
+
+  <!-- 2. Top Brand Header Pill -->
+  <g transform="translate(72, 68)">
+    <rect width="48" height="48" rx="14" fill="url(#skyBtn)" />
+    <!-- Minimal Camera Icon inside mark -->
+    <rect x="12" y="17" width="24" height="17" rx="4" stroke="#ffffff" stroke-width="2.4" />
+    <circle cx="24" cy="25.5" r="4.5" stroke="#ffffff" stroke-width="2.2" />
+    <path d="M18.5 17L20.5 14H27.5L29.5 17" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+    <text x="64" y="23" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="28" font-weight="800" fill="#0f172a" letter-spacing="-0.6">
+      CutLab <tspan fill="#0284c7">Studio</tspan>
+    </text>
+    <text x="65" y="45" font-family="'JetBrains Mono', 'Consolas', monospace" font-size="13" font-weight="700" fill="#0369a1" letter-spacing="1.4">
+      AI COMPUTER VISION PHOTO BOOTH
+    </text>
+  </g>
+
+  <!-- 3. Main Glassmorphic AI Camera Studio Window -->
+  <g filter="url(#cardShadow)">
+    <!-- Outer Frosted Window Frame -->
+    <rect x="72" y="158" width="600" height="680" rx="34" fill="#ffffff" fill-opacity="0.92" stroke="#ffffff" stroke-width="3" />
+
+    <!-- Window Top Chrome -->
+    <circle cx="108" cy="192" r="6" fill="#bae6fd" />
+    <circle cx="128" cy="192" r="6" fill="#7dd3fc" />
+    <circle cx="148" cy="192" r="6" fill="#38bdf8" />
+    <rect x="502" y="178" width="142" height="28" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2" />
+    <circle cx="520" cy="192" r="4.5" fill="#10b981" />
+    <text x="532" y="196.5" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#065f46">LIVE · 30 FPS</text>
+
+    <!-- Dark AI Viewfinder Viewport -->
+    <rect x="96" y="222" width="552" height="516" rx="22" fill="url(#screenGrad)" />
+    <rect x="96" y="222" width="552" height="516" rx="22" fill="url(#screenGlow)" />
+
+    <!-- Subtle Viewfinder Corner Reticles -->
+    <g stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round">
+      <path d="M120 264V246H138" />
+      <path d="M624 264V246H606" />
+      <path d="M120 696V714H138" />
+      <path d="M624 696V714H606" />
+    </g>
+
+    <!-- AI Segmentation Silhouette Halo (Clipped cleanly to rounded viewport) -->
+    <g clip-path="url(#viewportClip)">
+    <g transform="translate(332, 488)">
+      <!-- Segmented Person Shoulders & Head Silhouette -->
+      <path d="M-128 248 C-122 152, -74 114, 0 114 C74 114, 122 152, 128 248 Z" fill="#1e3a5f" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5" />
+      <ellipse cx="0" cy="-14" rx="84" ry="108" fill="#1e3a5f" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" />
+
+      <!-- 468-Point Face Mesh Wireframe & Landmarks -->
+      <g filter="url(#cyanGlow)">
+        <!-- Face Oval Contour -->
+        <path d="M0 -116 C50 -116, 78 -72, 76 -16 C74 44, 42 94, 0 100 C-42 94, -74 44, -76 -16 C-78 -72, -50 -116, 0 -116 Z" stroke="#38bdf8" stroke-width="2.2" fill="#0ea5e9" fill-opacity="0.08" />
+        <!-- Mesh Triangulation Lines -->
+        <g stroke="#7dd3fc" stroke-opacity="0.42" stroke-width="1.1">
+          <line x1="0" y1="-116" x2="0" y2="100" />
+          <line x1="-74" y1="-20" x2="74" y2="-20" />
+          <line x1="-64" y1="22" x2="64" y2="22" />
+          <line x1="-58" y1="-64" x2="58" y2="-64" />
+          <polyline points="-56,-64 0,-22 56,-64" />
+          <polyline points="-74,-20 -34,-26 0,-20 34,-26 74,-20" />
+          <polyline points="-64,22 0,14 64,22" />
+          <polyline points="-44,62 0,48 44,62" />
+          <polyline points="-34,-26 -46,22 0,48 46,22 34,-26" />
+          <polyline points="0,-116 -34,-26 0,14 34,-26 0,-116" />
+        </g>
+
+        <!-- Eyes & Lips Contours -->
+        <ellipse cx="-32" cy="-24" rx="17" ry="8.5" stroke="#bae6fd" stroke-width="2" />
+        <ellipse cx="32" cy="-24" rx="17" ry="8.5" stroke="#bae6fd" stroke-width="2" />
+        <circle cx="-32" cy="-24" r="3" fill="#ffffff" />
+        <circle cx="32" cy="-24" r="3" fill="#ffffff" />
+        <path d="M-24 44 Q0 58 24 44 Q0 38 -24 44 Z" stroke="#38bdf8" stroke-width="2" fill="#38bdf8" fill-opacity="0.18" />
+
+        <!-- Glowing Facial Landmark Dots -->
+        <g fill="#e0f2fe">
+          <circle cx="0" cy="-116" r="3.2" />
+          <circle cx="-56" cy="-64" r="2.8" />
+          <circle cx="56" cy="-64" r="2.8" />
+          <circle cx="-74" cy="-20" r="3" />
+          <circle cx="74" cy="-20" r="3" />
+          <circle cx="0" cy="-20" r="3.2" />
+          <circle cx="0" cy="14" r="3.5" fill="#38bdf8" />
+          <circle cx="-46" cy="22" r="2.8" />
+          <circle cx="46" cy="22" r="2.8" />
+          <circle cx="-24" cy="44" r="2.8" />
+          <circle cx="24" cy="44" r="2.8" />
+          <circle cx="0" cy="100" r="3.2" />
+        </g>
+      </g>
+
+      <!-- Cute AR Cat Ears Highlight anchored to Forehead -->
+      <g transform="translate(0, -112)">
+        <path d="M-64 14 L-84 -42 L-24 -12 Z" fill="#0ea5e9" fill-opacity="0.25" stroke="#7dd3fc" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M-60 4 L-72 -28 L-34 -8 Z" fill="#fda4af" fill-opacity="0.7" />
+        <path d="M64 14 L84 -42 L24 -12 Z" fill="#0ea5e9" fill-opacity="0.25" stroke="#7dd3fc" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M60 4 L72 -28 L34 -8 Z" fill="#fda4af" fill-opacity="0.7" />
+      </g>
+    </g>
+    </g>
+
+    <!-- 21-Point MediaPipe Hand Landmark Skeleton (Open Palm Gesture on Left) -->
+    <g transform="translate(178, 558)" filter="url(#cyanGlow)">
+      <!-- Palm & Finger Bone Connections -->
+      <g stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Thumb -->
+        <polyline points="0,48 -24,30 -38,10 -46,-12" />
+        <!-- Index -->
+        <polyline points="0,48 -14,2 -20,-34 -24,-66 -26,-92" />
+        <!-- Middle -->
+        <polyline points="0,48 2,-2 3,-40 4,-74 4,-104" />
+        <!-- Ring -->
+        <polyline points="0,48 18,4 23,-32 27,-62 30,-88" />
+        <!-- Pinky -->
+        <polyline points="0,48 32,14 40,-16 45,-42 49,-64" />
+        <!-- Knuckle Arch -->
+        <polyline points="-14,2 2,-2 18,4 32,14" />
+      </g>
+      <!-- 21 Articulated Joint Landmarks -->
+      <g fill="#10b981" stroke="#ffffff" stroke-width="1.4">
+        <circle cx="0" cy="48" r="4.5" />
+        <circle cx="-24" cy="30" r="3.4" />
+        <circle cx="-38" cy="10" r="3.4" />
+        <circle cx="-46" cy="-12" r="4.5" fill="#ffffff" />
+        <circle cx="-14" cy="2" r="3.6" />
+        <circle cx="-20" cy="-34" r="3.2" />
+        <circle cx="-24" cy="-66" r="3.2" />
+        <circle cx="-26" cy="-92" r="4.5" fill="#ffffff" />
+        <circle cx="2" cy="-2" r="3.6" />
+        <circle cx="3" cy="-40" r="3.2" />
+        <circle cx="4" cy="-74" r="3.2" />
+        <circle cx="4" cy="-104" r="4.5" fill="#ffffff" />
+        <circle cx="18" cy="4" r="3.6" />
+        <circle cx="23" cy="-32" r="3.2" />
+        <circle cx="27" cy="-62" r="3.2" />
+        <circle cx="30" cy="-88" r="4.5" fill="#ffffff" />
+        <circle cx="32" cy="14" r="3.6" />
+        <circle cx="40" cy="-16" r="3.2" />
+        <circle cx="45" cy="-42" r="3.2" />
+        <circle cx="49" cy="-64" r="4.5" fill="#ffffff" />
+      </g>
+    </g>
+
+    <!-- Viewfinder Floating Gesture HUD Pill -->
+    <g transform="translate(116, 244)">
+      <rect width="234" height="36" rx="18" fill="#10b981" fill-opacity="0.92" />
+      <text x="18" y="23" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#ffffff">
+        ✋ OPEN PALM · 950ms
+      </text>
+    </g>
+
+    <!-- Viewfinder Bottom Telemetry Bar -->
+    <g transform="translate(116, 686)">
+      <rect width="290" height="32" rx="16" fill="#0f172a" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+      <circle cx="18" cy="16" r="4" fill="#38bdf8" />
+      <text x="30" y="20.5" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#e0f2fe">
+        HANDS 21 · SEG · FACEMESH 468
+      </text>
+    </g>
+
+    <!-- Bottom Studio Action Bar inside Window (cleanly clears floating 4-cut strip) -->
+    <g transform="translate(96, 756)">
+      <rect width="104" height="44" rx="12" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.5" />
+      <text x="52" y="27" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#0369a1">4 Cuts</text>
+
+      <rect x="116" width="114" height="44" rx="12" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.5" />
+      <text x="173" y="27" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#334155">AI Studio</text>
+
+      <rect x="242" width="182" height="44" rx="22" fill="url(#skyBtn)" />
+      <text x="333" y="27" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="14.5" font-weight="800" fill="#ffffff">✦ Start Capture</text>
+    </g>
+  </g>
+
+  <!-- 4. Floating Tilted Korean 4-Cut Photo Strip (Right Foreground) -->
+  <g transform="translate(566, 366) rotate(6)" filter="url(#stripShadow)">
+    <!-- Strip Outer Paper -->
+    <rect width="246" height="596" rx="20" fill="#ffffff" stroke="#7dd3fc" stroke-width="3" />
+    <rect x="10" y="10" width="226" height="576" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5" />
+
+    <!-- 4 Cut Photo Slots -->
+    <!-- Slot 1 -->
+    <rect x="24" y="26" width="198" height="114" rx="10" fill="url(#slot1)" />
+    <circle cx="123" cy="72" r="24" fill="#ffffff" fill-opacity="0.88" />
+    <path d="M88 140 C92 108, 154 108, 158 140 Z" fill="#ffffff" fill-opacity="0.72" />
+    <text x="36" y="46" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#0369a1">01</text>
+
+    <!-- Slot 2 -->
+    <rect x="24" y="152" width="198" height="114" rx="10" fill="url(#slot2)" />
+    <circle cx="123" cy="198" r="24" fill="#ffffff" fill-opacity="0.88" />
+    <path d="M88 266 C92 234, 154 234, 158 266 Z" fill="#ffffff" fill-opacity="0.72" />
+    <text x="36" y="172" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#312e81">02</text>
+
+    <!-- Slot 3 -->
+    <rect x="24" y="278" width="198" height="114" rx="10" fill="url(#slot3)" />
+    <circle cx="123" cy="324" r="24" fill="#ffffff" fill-opacity="0.88" />
+    <path d="M88 392 C92 360, 154 360, 158 392 Z" fill="#ffffff" fill-opacity="0.72" />
+    <text x="36" y="298" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#065f46">03</text>
+
+    <!-- Slot 4 -->
+    <rect x="24" y="404" width="198" height="114" rx="10" fill="url(#slot4)" />
+    <circle cx="123" cy="450" r="24" fill="#ffffff" fill-opacity="0.88" />
+    <path d="M88 518 C92 486, 154 486, 158 518 Z" fill="#ffffff" fill-opacity="0.72" />
+    <text x="36" y="424" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#9f1239">04</text>
+
+    <!-- Strip Footer Typography -->
+    <text x="123" y="550" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="15" font-weight="800" fill="#0369a1" letter-spacing="1.2">
+      CUTLAB STUDIO
+    </text>
+    <text x="123" y="570" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#0284c7">
+      인생네컷 · 2026
+    </text>
+  </g>
+
+  <!-- 5. Bottom Clean Tech Badges -->
+  <g transform="translate(72, 1020)">
+    <rect width="160" height="42" rx="21" fill="#ffffff" fill-opacity="0.9" stroke="#bae6fd" stroke-width="1.5" />
+    <text x="80" y="26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700" fill="#0369a1">MediaPipe AI</text>
+
+    <rect x="174" width="136" height="42" rx="21" fill="#ffffff" fill-opacity="0.9" stroke="#bae6fd" stroke-width="1.5" />
+    <text x="242" y="26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700" fill="#0369a1">WebRTC HD</text>
+
+    <rect x="324" width="144" height="42" rx="21" fill="#ffffff" fill-opacity="0.9" stroke="#bae6fd" stroke-width="1.5" />
+    <text x="396" y="26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700" fill="#0369a1">Canvas 2D</text>
+  </g>
+</svg>
