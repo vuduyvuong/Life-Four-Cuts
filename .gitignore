@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.local
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# Non-project binary/installer files in workspace root
+/*.exe
+/*.ckt
+/meow-lpl-frame.png
+/son_tung_learning_4_photos.png
+/son_tung_learning_8_photos_more_art.png
