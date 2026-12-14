@@ -72,6 +72,36 @@ export interface CapturedPhoto {
 
 export type GestureTriggerType = 'palm' | 'peace' | null;
 
+export type BackgroundMode =
+  | 'none'
+  | 'blur'
+  | 'sky-studio'
+  | 'sakura-studio'
+  | 'cream-studio'
+  | 'cyber-studio';
+
+export type ArStickerMode =
+  | 'none'
+  | 'cat-ears'
+  | 'y2k-shades'
+  | 'heart-blush'
+  | 'crown'
+  | 'angel-halo';
+
+export interface VisionTelemetry {
+  fps: number;
+  handsLoaded: boolean;
+  handsError: string | null;
+  segmentationReady: boolean;
+  segmentationLoading: boolean;
+  faceMeshReady: boolean;
+  faceMeshLoading: boolean;
+  facesDetected: number;
+  detectedGesture: GestureTriggerType;
+  holdProgress: number; // 0 to 1
+  handPresent: boolean;
+}
+
 export interface GestureStatus {
   modelLoaded: boolean;
   modelError: string | null;

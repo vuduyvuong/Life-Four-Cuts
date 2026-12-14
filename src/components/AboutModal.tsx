@@ -1,4 +1,4 @@
-import { Camera, Cpu, Layers, ShieldCheck, Sparkles, Volume2, X } from 'lucide-react';
+import { Cpu, Hand, Layers, ScanFace, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Language } from '../types/booth';
 import { COPY } from '../data/i18n';
 
@@ -16,58 +16,58 @@ export function AboutModal({ lang, open, onClose }: AboutModalProps) {
     lang === 'vi'
       ? [
           {
-            icon: <Cpu size={18} />,
-            title: 'Computer Vision thời gian thực',
-            desc: 'Tích hợp MediaPipe Hands (WASM) phát hiện 21 khớp ngón tay, nhận diện cử chỉ bàn tay mở (✋) và ký hiệu chữ V (✌️) kèm thanh tiến trình giữ 1 giây và lớp phủ khung xương trực tiếp.',
+            icon: <Hand size={18} />,
+            title: 'MediaPipe Hands — Nhận diện cử chỉ (21 khớp)',
+            desc: 'Theo dõi 21 khớp tay theo thời gian thực để phân loại cử chỉ bàn tay mở (✋) và chữ V (✌️), lọc nhiễu bằng ngưỡng giữ 950ms + cooldown sau phiên chụp.',
           },
           {
             icon: <Layers size={18} />,
-            title: 'Engine ghép ảnh Canvas 2D HD',
-            desc: 'Hỗ trợ cả khung artwork PNG (căn chỉnh chính xác từng pixel & cắt góc vát chamfer) lẫn khung Studio lập trình động, đồng thời tự động phát hiện kênh trong suốt (alpha) cho khung PNG người dùng import.',
+            title: 'Selfie Segmentation — AI tách nền trực tiếp',
+            desc: 'Tách mặt nạ người/nền theo từng pixel (alpha feathering + destination-in compositing) để xóa phông DSLR bokeh hoặc ghép phông studio ngay khi chụp.',
           },
           {
-            icon: <Camera size={18} />,
-            title: 'WebRTC Studio & Bộ lọc trực tiếp',
-            desc: 'Quản lý vòng đời MediaStream sạch sẽ, hỗ trợ lật gương, hẹn giờ tùy chọn, chụp lại từng ảnh riêng lẻ, sắp xếp thứ tự ảnh và áp dụng 8 bộ lọc màu đồng nhất từ preview đến ảnh xuất.',
+            icon: <ScanFace size={18} />,
+            title: 'Face Mesh (468 điểm) — AR Sticker đa khuôn mặt',
+            desc: 'Ước lượng khoảng cách mắt (scale-invariant) và góc nghiêng đầu (head-roll atan2) trên tối đa 2 khuôn mặt để gắn tai mèo, kính Y2K, vương miện và lưới mặt 468 điểm.',
           },
           {
-            icon: <Volume2 size={18} />,
-            title: 'Âm thanh tổng hợp Web Audio API',
-            desc: 'Tự tổng hợp tiếng đếm ngược và tiếng màn trập cơ học bằng Web Audio API (oscillator + bandpass white noise) mà không cần tải thêm file MP3 nào.',
+            icon: <Cpu size={18} />,
+            title: 'Pipeline suy luận bất đồng bộ + Canvas HD',
+            desc: 'Tải lazy mô hình WASM theo nhu cầu, chống nghẽn khung hình (drop-frame backpressure), tách riêng lớp ảnh chụp và lớp debug telemetry, xuất ảnh PNG HD 1200×1800.',
           },
         ]
       : [
           {
-            icon: <Cpu size={18} />,
-            title: 'Real-Time Computer Vision',
-            desc: 'Powered by MediaPipe Hands (WASM) tracking 21 hand landmarks to detect open-palm (✋) and peace-sign (✌️) gestures with a 1-second hold indicator and live skeleton overlay.',
+            icon: <Hand size={18} />,
+            title: 'MediaPipe Hands — 21-Pt Gesture Shutter',
+            desc: 'Real-time 21-point hand landmark tracking classifying Open Palm (✋) and Peace Sign (✌️) gestures with 950ms temporal hold thresholding and post-session cooldown.',
           },
           {
             icon: <Layers size={18} />,
-            title: 'HD HTML5 Canvas 2D Compositor',
-            desc: 'Supports pixel-calibrated artwork PNG frames (including octagonal chamfer clipping), programmatic Studio frames with custom captions/dates, and automatic alpha-channel detection for custom PNG imports.',
+            title: 'Selfie Segmentation — Real-Time Matting',
+            desc: 'Pixel-level foreground/background mask inference with soft edge feathering and Canvas destination-in compositing for live DSLR bokeh blur and virtual studio backdrops.',
           },
           {
-            icon: <Camera size={18} />,
-            title: 'WebRTC Studio & Live Filters',
-            desc: 'Clean MediaStream lifecycle management, mirror mode, configurable countdown timers, per-shot retake & reorder, plus 8 real-time color filters synced between viewfinder and HD PNG export.',
+            icon: <ScanFace size={18} />,
+            title: 'Face Mesh (468 Landmarks) — Multi-Face AR',
+            desc: 'Computes inter-ocular distance (scale invariance) and head roll angle (atan2) for up to 2 faces simultaneously to anchor AR stickers and 468-point mesh wireframes.',
           },
           {
-            icon: <Volume2 size={18} />,
-            title: 'Zero-Asset Web Audio Synthesizer',
-            desc: 'Synthesizes crisp countdown tones and mechanical camera shutter clicks directly via Web Audio API oscillators and bandpass-filtered noise bursts.',
+            icon: <Cpu size={18} />,
+            title: 'Decoupled CV Pipeline & HD Compositor',
+            desc: 'Lazy-loaded WASM models with per-model backpressure control, separated WYSIWYG render canvas vs CV debug telemetry overlay, and pixel-calibrated 1200×1800 PNG export.',
           },
         ];
 
   const techPills = [
     'React 19',
     'TypeScript',
-    'Vite',
-    'MediaPipe Hands',
-    'WebRTC API',
+    'MediaPipe Hands (21-pt)',
+    'Selfie Segmentation',
+    'Face Mesh (468-pt)',
+    'WebRTC',
     'HTML5 Canvas 2D',
     'Web Audio API',
-    'Clipboard API',
   ];
 
   return (
@@ -76,7 +76,7 @@ export function AboutModal({ lang, open, onClose }: AboutModalProps) {
         <div className="modal-head">
           <div>
             <span className="modal-kicker">
-              <Sparkles size={13} /> PORTFOLIO PROJECT
+              <Sparkles size={13} /> COMPUTER VISION PORTFOLIO CASE STUDY
             </span>
             <h2>{t.aboutTitle}</h2>
           </div>

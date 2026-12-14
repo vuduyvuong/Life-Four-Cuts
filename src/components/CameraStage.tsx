@@ -1,25 +1,30 @@
 import { RefObject } from 'react';
 import {
+  Activity,
   Camera,
   CameraOff,
   FlipHorizontal2,
   Hand,
+  ScanFace,
   Sparkles,
   Timer,
   Upload,
   Wand2,
 } from 'lucide-react';
 import {
+  ArStickerMode,
+  BackgroundMode,
   CaptureCount,
   CountdownDuration,
-  GestureStatus,
   Language,
+  VisionTelemetry,
 } from '../types/booth';
 import { COPY } from '../data/i18n';
 
 interface CameraStageProps {
   lang: Language;
   videoRef: RefObject<HTMLVideoElement | null>;
+  outputCanvasRef: RefObject<HTMLCanvasElement | null>;
   overlayCanvasRef: RefObject<HTMLCanvasElement | null>;
   isLive: boolean;
   isBusy: boolean;
@@ -28,6 +33,10 @@ interface CameraStageProps {
   onToggleMirror: () => void;
   showSkeleton: boolean;
   onToggleSkeleton: () => void;
+  showFaceMesh: boolean;
+  onToggleFaceMesh: () => void;
+  bgMode: BackgroundMode;
+  arSticker: ArStickerMode;
   activeFilterCss: string;
   captureCount: CaptureCount;
   onChangeCaptureCount: (c: CaptureCount) => void;
@@ -36,7 +45,7 @@ interface CameraStageProps {
   countdownValue: number | null;
   flashKey: number;
   photoCount: number;
-  gestureStatus: GestureStatus;
+  telemetry: VisionTelemetry;
   statusMessage: string;
   onStartCamera: () => void;
   onStopCamera: () => void;
@@ -48,6 +57,7 @@ interface CameraStageProps {
 export function CameraStage({
   lang,
   videoRef,
+  outputCanvasRef,
   overlayCanvasRef,
   isLive,
   isBusy,
@@ -56,6 +66,10 @@ export function CameraStage({
   onToggleMirror,
   showSkeleton,
   onToggleSkeleton,
+  showFaceMesh,
+  onToggleFaceMesh,
+  bgMode,
+  arSticker,
   activeFilterCss,
   captureCount,
   onChangeCaptureCount,
@@ -64,7 +78,7 @@ export function CameraStage({
   countdownValue,
   flashKey,
   photoCount,
-  gestureStatus,
+  telemetry,
   statusMessage,
   onStartCamera,
   onStopCamera,
@@ -73,17 +87,23 @@ export function CameraStage({
   onTriggerUpload,
 }: CameraStageProps) {
   const t = COPY[lang];
+  const hasAiOutput = bgMode !== 'none' || arSticker !== 'none';
 
   const getGestureLabel = () => {
     if (!isLive) return t.gestureReady;
-    if (gestureStatus.modelError) return t.gestureUnavailable;
-    if (!gestureStatus.modelLoaded) return t.gestureWaiting;
-    if (gestureStatus.detected === 'palm') return t.gestureHoldPalm;
-    if (gestureStatus.detected === 'peace') return t.gestureHoldPeace;
+    if (telemetry.handsError) return t.gestureUnavailable;
+    if (!telemetry.handsLoaded) return t.gestureWaiting;
+    if (telemetry.detectedGesture === 'palm') return t.gestureHoldPalm;
+    if (telemetry.detectedGesture === 'peace') return t.gestureHoldPeace;
     return t.gestureReady;
   };
 
-  const holdPct = Math.round(gestureStatus.holdProgress * 100);
+  const activeModels: string[] = [];
+  if (telemetry.handsLoaded) activeModels.push('Hands 21');
+  if (bgMode !== 'none') activeModels.push('Seg');
+  if (arSticker !== 'none' || showFaceMesh) activeModels.push('FaceMesh 468');
+
+  const holdPct = Math.round(telemetry.holdProgress * 100);
 
   return (
     <div className="stage-card card">
@@ -95,7 +115,13 @@ export function CameraStage({
           style={{
             transform: mirrored ? 'scaleX(-1)' : 'none',
             filter: activeFilterCss,
+            opacity: hasAiOutput ? 0 : 1,
           }}
+        />
+        <canvas
+          ref={outputCanvasRef}
+          className={`ai-output-canvas ${hasAiOutput ? 'is-active' : ''}`}
+          style={{ filter: activeFilterCss }}
         />
         <canvas ref={overlayCanvasRef} className="skeleton-overlay" />
 
@@ -124,7 +150,7 @@ export function CameraStage({
         )}
 
         {isLive && (
-          <div className={`gesture-hud ${gestureStatus.detected ? 'is-detected' : ''}`}>
+          <div className={`gesture-hud ${telemetry.detectedGesture ? 'is-detected' : ''}`}>
             <Hand size={15} />
             <span>{getGestureLabel()}</span>
             {holdPct > 0 && (
@@ -155,6 +181,24 @@ export function CameraStage({
               <Hand size={14} />
               <span>{t.skeleton}</span>
             </button>
+            <button
+              type="button"
+              className={`vf-chip ${showFaceMesh ? 'is-on' : ''}`}
+              onClick={onToggleFaceMesh}
+              title={t.faceMeshDebug}
+            >
+              <ScanFace size={14} />
+              <span>{t.faceMeshDebug}</span>
+            </button>
+          </div>
+        )}
+
+        {isLive && activeModels.length > 0 && (
+          <div className="cv-telemetry-hud">
+            <Activity size={12} />
+            <span>{telemetry.fps > 0 ? `${telemetry.fps} FPS` : 'CV'}</span>
+            <span className="telemetry-sep">·</span>
+            <span>{activeModels.join(' + ')}</span>
           </div>
         )}
 

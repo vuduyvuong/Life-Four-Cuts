@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  ArStickerMode,
+  BackgroundMode,
   CapturedPhoto,
   CaptureCount,
   CountdownDuration,
@@ -10,7 +12,7 @@ import { BUILT_IN_FRAMES } from './data/frames';
 import { getFilterById } from './data/filters';
 import { COPY } from './data/i18n';
 import { useCamera } from './hooks/useCamera';
-import { useHandGesture } from './hooks/useHandGesture';
+import { useVisionPipeline } from './hooks/useVisionPipeline';
 import { playCountdownTick, playShutterSound } from './utils/audio';
 import {
   composeStripToCanvas,
@@ -20,6 +22,7 @@ import {
 import { Header } from './components/Header';
 import { StepGuide } from './components/StepGuide';
 import { CameraStage } from './components/CameraStage';
+import { AiVisionPanel } from './components/AiVisionPanel';
 import { FilterBar } from './components/FilterBar';
 import { ShotTray } from './components/ShotTray';
 import { FrameStudio } from './components/FrameStudio';
@@ -40,6 +43,9 @@ export function App() {
   const [lang, setLang] = useState<Language>('vi');
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [showSkeleton, setShowSkeleton] = useState(true);
+  const [showFaceMesh, setShowFaceMesh] = useState(false);
+  const [bgMode, setBgMode] = useState<BackgroundMode>('none');
+  const [arSticker, setArSticker] = useState<ArStickerMode>('none');
   const [aboutOpen, setAboutOpen] = useState(false);
 
   const [captureCount, setCaptureCount] = useState<CaptureCount>(4);
@@ -58,6 +64,7 @@ export function App() {
   const [flashKey, setFlashKey] = useState(0);
   const [statusMessage, setStatusMessage] = useState<string>(COPY.vi.statusInitial);
 
+  const outputCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const overlayCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const photoUploadRef = useRef<HTMLInputElement | null>(null);
   const busyRef = useRef(false);
@@ -77,6 +84,8 @@ export function App() {
     captureFrame,
   } = useCamera();
 
+  const captureCompositedRef = useRef<() => string | null>(() => null);
+
   const runCountdown = useCallback(async () => {
     if (countdownDuration === 0) return;
     for (let n: number = countdownDuration; n >= 1; n--) {
@@ -89,8 +98,9 @@ export function App() {
   }, [countdownDuration, soundEnabled]);
 
   const takeSinglePhoto = useCallback((): CapturedPhoto | null => {
-    // Capture clean unfiltered photo so user can freely switch filters non-destructively after shooting
-    const dataUrl = captureFrame('none');
+    // Capture from the AI composited canvas when Selfie Segmentation / AR Stickers are active,
+    // otherwise capture cleanly from raw mirrored WebRTC video. Filters remain non-destructive.
+    const dataUrl = captureCompositedRef.current() ?? captureFrame('none');
     if (!dataUrl) return null;
     if (soundEnabled) playShutterSound();
     setFlashKey((k) => k + 1);
@@ -147,15 +157,21 @@ export function App() {
     [isLive, captureCount, t, runCountdown, takeSinglePhoto]
   );
 
-  const gestureStatus = useHandGesture({
+  const { telemetry, captureCompositedFrame } = useVisionPipeline({
     videoRef,
+    outputCanvasRef,
     overlayCanvasRef,
     isLive,
     isBusy,
     mirrored,
-    showSkeleton,
-    onTrigger: startSession,
+    showHandSkeleton: showSkeleton,
+    showFaceMesh,
+    bgMode,
+    arSticker,
+    onGestureTrigger: startSession,
   });
+
+  captureCompositedRef.current = captureCompositedFrame;
 
   // Keyboard shortcut: Spacebar starts session when camera is live and user isn't typing
   useEffect(() => {
@@ -188,7 +204,6 @@ export function App() {
     if (isBusy) return;
     setCaptureCount(count);
     setPhotos((prev) => prev.slice(0, count));
-    // If user switches to 8 shots while a 4-slot-only frame is active, switch to matching 8-slot frame
     if (count === 8 && selectedFrame.slotCount === 4) {
       const fallback = frames.find((f) => f.slotCount === 8);
       if (fallback) setSelectedFrameId(fallback.id);
@@ -324,6 +339,7 @@ export function App() {
           <CameraStage
             lang={lang}
             videoRef={videoRef}
+            outputCanvasRef={outputCanvasRef}
             overlayCanvasRef={overlayCanvasRef}
             isLive={isLive}
             isBusy={isBusy}
@@ -332,6 +348,10 @@ export function App() {
             onToggleMirror={() => setMirrored((m) => !m)}
             showSkeleton={showSkeleton}
             onToggleSkeleton={() => setShowSkeleton((s) => !s)}
+            showFaceMesh={showFaceMesh}
+            onToggleFaceMesh={() => setShowFaceMesh((f) => !f)}
+            bgMode={bgMode}
+            arSticker={arSticker}
             activeFilterCss={activeFilter.cssFilter}
             captureCount={captureCount}
             onChangeCaptureCount={handleChangeCaptureCount}
@@ -340,13 +360,23 @@ export function App() {
             countdownValue={countdownValue}
             flashKey={flashKey}
             photoCount={photos.length}
-            gestureStatus={gestureStatus}
+            telemetry={telemetry}
             statusMessage={statusMessage}
             onStartCamera={handleStartCamera}
             onStopCamera={handleStopCamera}
             onStartSession={startSession}
             onLoadDemo={handleLoadDemo}
             onTriggerUpload={() => photoUploadRef.current?.click()}
+          />
+
+          <AiVisionPanel
+            lang={lang}
+            isLive={isLive}
+            bgMode={bgMode}
+            onChangeBgMode={setBgMode}
+            arSticker={arSticker}
+            onChangeArSticker={setArSticker}
+            telemetry={telemetry}
           />
 
           <FilterBar
@@ -391,8 +421,8 @@ export function App() {
       </main>
 
       <footer className="studio-footer">
-        <span>CutLab Studio · 인생네컷 Web Photo Booth</span>
-        <span>React · TypeScript · WebRTC · MediaPipe Hands · Canvas 2D</span>
+        <span>CutLab Studio · 인생네컷 AI Vision Photo Booth</span>
+        <span>MediaPipe Hands · Selfie Segmentation · 468-Pt Face Mesh · React + TypeScript</span>
       </footer>
 
       <input

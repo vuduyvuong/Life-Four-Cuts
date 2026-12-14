@@ -15,6 +15,12 @@ export const COPY: Record<
     uploadPhotos: string;
     mirror: string;
     skeleton: string;
+    faceMeshDebug: string;
+    aiStudioTitle: string;
+    bgSectionTitle: string;
+    arSectionTitle: string;
+    aiLoading: string;
+    facesBadge: (n: number) => string;
     soundOn: string;
     soundOff: string;
     shotsMode4: string;
@@ -78,7 +84,13 @@ export const COPY: Record<
     tryDemo: 'Thử ảnh mẫu',
     uploadPhotos: 'Tải ảnh lên',
     mirror: 'Lật gương',
-    skeleton: 'Khung xương AI',
+    skeleton: 'Xương tay 21',
+    faceMeshDebug: 'Lưới mặt 468',
+    aiStudioTitle: 'AI Computer Vision Studio',
+    bgSectionTitle: 'AI Tách nền (Selfie Segmentation)',
+    arSectionTitle: 'AR Sticker khuôn mặt (468 Face Mesh)',
+    aiLoading: 'Đang tải mô hình AI...',
+    facesBadge: (n) => `${n} khuôn mặt`,
     soundOn: 'Âm thanh',
     soundOff: 'Tắt tiếng',
     shotsMode4: '4 ảnh',
@@ -141,7 +153,13 @@ export const COPY: Record<
     tryDemo: 'Try Demo Photos',
     uploadPhotos: 'Upload Photos',
     mirror: 'Mirror',
-    skeleton: 'AI Skeleton',
+    skeleton: '21-Pt Hand',
+    faceMeshDebug: '468-Pt Face',
+    aiStudioTitle: 'AI Computer Vision Studio',
+    bgSectionTitle: 'AI Background (Selfie Segmentation)',
+    arSectionTitle: 'AR Face Stickers (468 Face Mesh)',
+    aiLoading: 'Loading AI model...',
+    facesBadge: (n) => `${n} ${n === 1 ? 'face' : 'faces'}`,
     soundOn: 'Audio',
     soundOff: 'Muted',
     shotsMode4: '4 Cuts',
